@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Laboratorio de Ordenacao e Busca Interativa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>LINUX-SORT // LAB DE ALGORITMOS DE ORDENACAO E BUSCA</h1>
+        
+        <div class="controls">
+            <span class="section-tag">[ORDENACAO]</span>
+            <button id="btn-fetch">Carregar Dados (API)</button>
+            <select id="select-algo">
+                <option value="bubble">Bubble Sort</option>
+                <option value="selection">Selection Sort</option>
+                <option value="insertion">Insertion Sort</option>
+                <option value="merge">Merge Sort</option>
+                <option value="quick">Quick Sort</option>
+                <option value="heap">Heap Sort</option>
+            </select>
+            <button id="btn-start" class="btn-success">Iniciar</button>
+            <button id="btn-pause">Pausar</button>
+            <button id="btn-step">Passo a Passo</button>
+            <button id="btn-reset">Reset</button>
+            
+            <label for="speed">Velocidade:</label>
+            <input type="range" id="speed" min="50" max="2000" value="300" step="50">
+        </div>
+
+        <div class="controls" style="margin-top: 10px; border-top: 1px dashed #1a5c11; padding-top: 10px;">
+            <span class="section-tag">[BUSCA]</span>
+            <input type="text" id="search-input" placeholder="Buscar por valor ou substring...">
+            <button id="btn-search-linear">Busca Linear</button>
+            <button id="btn-search-binary" disabled title="A lista precisa estar completamente ordenada para permitir a Busca Binaria!">Busca Binaria</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="stats-panel">
+            <div>Comparacoes (Ord): <span id="stat-comp">0</span></div>
+            <div>Trocas/Movimentos: <span id="stat-swaps">0</span></div>
+            <div>Tempo Ord: <span id="stat-time">0</span> ms</div>
+            <div>Comparacoes (Busca): <span id="stat-search-comp" style="color: #00ffcc;">0</span></div>
+            <div>Estrutura: <span id="stat-struct">Array Linear</span></div>
+        </div>
+
+        <div class="visualization-container" id="chart-container"></div>
+
+        <div class="didactic-panel">
+            <div class="panel-box">
+                <h3>Narracao do Passo Atual</h3>
+                <p id="narration" class="terminal-text">> Aguardando comandos do operador...</p>
+            </div>
+            <div class="panel-box">
+                <h3>Teoria & Complexidade</h3>
+                <p id="algo-info">Selecione um algoritmo ou execute uma busca para ver detalhes.</p>
+            </div>
+            <div class="panel-box">
+                <h3>Codigo em Execucao</h3>
+                <pre id="pseudocode"></pre>
+            </div>
+        </div>
+
+        <div class="chart-panel-box">
+            <h3>Crescimento Teorico vs Empirico (N. de Comparacoes por Tamanho da Amostra)</h3>
+            <div class="simulation-chart">
+                <div class="sim-row"><span>N=10:</span> <div class="sim-bar linear" id="sim-l-10"></div><div class="sim-bar binary" id="sim-b-10"></div><small id="sim-txt-10"></small></div>
+                <div class="sim-row"><span>N=50:</span> <div class="sim-bar linear" id="sim-l-50"></div><div class="sim-bar binary" id="sim-b-50"></div><small id="sim-txt-50"></small></div>
+                <div class="sim-row"><span>N=100:</span><div class="sim-bar linear" id="sim-l-100"></div><div class="sim-bar binary" id="sim-b-100"></div><small id="sim-txt-100"></small></div>
+                <div class="sim-row"><span>N=500:</span><div class="sim-bar linear" id="sim-l-500"></div><div class="sim-bar binary" id="sim-b-500"></div><small id="sim-txt-500"></small></div>
+            </div>
+            <div style="font-size: 11px; margin-top: 5px; color: #888;">
+                <span style="color:#d11a1a; font-weight:bold;">■</span> Busca Linear (Media: N/2) &nbsp;&nbsp; 
+                <span style="color:#00ffcc; font-weight:bold;">■</span> Busca Binaria (Pior Caso: log2N)
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
